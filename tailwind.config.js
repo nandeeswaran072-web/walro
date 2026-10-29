@@ -28,6 +28,7 @@ module.exports = {
           emerald: '#10B981',
           amber: '#F59E0B',
           rose: '#F43F5E',
+          cyan: '#06B6D4',
         },
         dark: {
           bg: '#08090B',         // Deep OLED pitch black
@@ -45,7 +46,20 @@ module.exports = {
       animation: {
         'fade-in': 'fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards',
         'slide-up': 'slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+        'slide-down': 'slideDown 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards',
         'scale-in': 'scaleIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+        'float': 'float 6s ease-in-out infinite',
+        'float-reverse': 'floatReverse 7s ease-in-out infinite',
+        'float-slow': 'float 9s ease-in-out infinite',
+        'float-tilt': 'floatTilt 8s ease-in-out infinite',
+        'pulse-glow': 'pulseGlow 4s ease-in-out infinite',
+        'shimmer': 'shimmer 2.5s linear infinite',
+        'shimmer-wave': 'shimmerWave 3s ease-in-out infinite',
+        'spin-slow': 'spin 12s linear infinite',
+        'bounce-subtle': 'bounceSubtle 2s ease-in-out infinite',
+        'heart-pop': 'heartPop 0.45s cubic-bezier(0.17, 0.89, 0.32, 1.49) forwards',
+        'gradient-x': 'gradientX 6s ease infinite',
+        'radar-ping': 'radarPing 2s cubic-bezier(0, 0, 0.2, 1) infinite',
       },
       keyframes: {
         fadeIn: {
@@ -53,12 +67,59 @@ module.exports = {
           '100%': { opacity: '1' },
         },
         slideUp: {
-          '0%': { opacity: '0', transform: 'translateY(12px)' },
+          '0%': { opacity: '0', transform: 'translateY(16px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        slideDown: {
+          '0%': { opacity: '0', transform: 'translateY(-16px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
         scaleIn: {
-          '0%': { opacity: '0', transform: 'scale(0.96)' },
+          '0%': { opacity: '0', transform: 'scale(0.95)' },
           '100%': { opacity: '1', transform: 'scale(1)' },
+        },
+        float: {
+          '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+          '50%': { transform: 'translateY(-12px) rotate(1deg)' },
+        },
+        floatReverse: {
+          '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+          '50%': { transform: 'translateY(12px) rotate(-1deg)' },
+        },
+        floatTilt: {
+          '0%, 100%': { transform: 'translateY(0px) rotate(0deg) scale(1)' },
+          '50%': { transform: 'translateY(-14px) rotate(2.5deg) scale(1.02)' },
+        },
+        pulseGlow: {
+          '0%, 100%': { opacity: '0.35', transform: 'scale(1)' },
+          '50%': { opacity: '0.75', transform: 'scale(1.12)' },
+        },
+        shimmer: {
+          '0%': { transform: 'translateX(-100%)' },
+          '100%': { transform: 'translateX(200%)' },
+        },
+        shimmerWave: {
+          '0%': { transform: 'translateX(-150%) skewX(-20deg)' },
+          '100%': { transform: 'translateX(250%) skewX(-20deg)' },
+        },
+        bounceSubtle: {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-4px)' },
+        },
+        heartPop: {
+          '0%': { transform: 'scale(1)' },
+          '25%': { transform: 'scale(1.4) rotate(-12deg)' },
+          '50%': { transform: 'scale(0.85) rotate(6deg)' },
+          '75%': { transform: 'scale(1.15) rotate(-3deg)' },
+          '100%': { transform: 'scale(1) rotate(0deg)' },
+        },
+        gradientX: {
+          '0%, 100%': { 'background-size': '200% 200%', 'background-position': 'left center' },
+          '50%': { 'background-size': '200% 200%', 'background-position': 'right center' },
+        },
+        radarPing: {
+          '0%': { transform: 'scale(0.8)', opacity: '0.9' },
+          '80%, 100%': { transform: 'scale(2.2)', opacity: '0' },
         },
       },
     },

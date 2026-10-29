@@ -57,9 +57,9 @@ function setLocalItem<T>(key: string, value: T): void {
 }
 
 export class WalroStore {
-  // Current session
+  // Current session (defaults to null for authentic visitor discovery experience)
   static getCurrentUser(): UserProfile | null {
-    return getLocalItem<UserProfile | null>(STORAGE_KEYS.USER, INITIAL_USER_PROFILES[0]); // Defaults to admin for full exploration or user
+    return getLocalItem<UserProfile | null>(STORAGE_KEYS.USER, null);
   }
 
   static setCurrentUser(user: UserProfile | null): void {

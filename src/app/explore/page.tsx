@@ -271,7 +271,16 @@ function ExploreContent() {
       {/* Grid of Results */}
       <WallpaperGrid
         wallpapers={paginatedWallpapers}
-        onQuickUnlock={(wp) => setSelectedWallpaperForCheckout(wp)}
+        onQuickUnlock={(wp) => {
+          const user = WalroStore.getCurrentUser();
+          if (!user) {
+            if (typeof window !== 'undefined') {
+              window.dispatchEvent(new CustomEvent('walro_open_auth', { detail: { mode: 'signin' } }));
+            }
+          } else {
+            setSelectedWallpaperForCheckout(wp);
+          }
+        }}
         onResetFilters={handleResetFilters}
       />
 

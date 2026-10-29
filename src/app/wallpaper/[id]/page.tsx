@@ -17,6 +17,10 @@ import {
   Calendar,
   Layers,
   FileImage,
+  Smartphone,
+  Monitor,
+  Tablet,
+  Loader2,
 } from 'lucide-react';
 import { Wallpaper } from '@/lib/types';
 import { WalroStore } from '@/lib/store';
@@ -42,6 +46,8 @@ export default function WallpaperDetailPage() {
   const [isReportOpen, setIsReportOpen] = useState(false);
   const [isFullscreenOpen, setIsFullscreenOpen] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
+  const [downloadStep, setDownloadStep] = useState('');
+  const [previewDevice, setPreviewDevice] = useState<'phone' | 'desktop' | 'tablet'>('phone');
 
   const loadData = () => {
     const wp = WalroStore.getWallpaperById(wallpaperId);
@@ -119,23 +125,31 @@ export default function WallpaperDetailPage() {
 
   const handleDownload = () => {
     setIsDownloading(true);
+    setDownloadStep('Authenticating 4K Vault Stream...');
 
     setTimeout(() => {
-      // Record download event in store
-      WalroStore.recordDownload(wallpaper.id, currentUser?.id, isFree);
+      setDownloadStep('Generating Lossless Signed Asset...');
+      setTimeout(() => {
+        // Record download event in store
+        WalroStore.recordDownload(wallpaper.id, currentUser?.id, isFree);
 
-      // Trigger browser file download using simulated 4K object url
-      const link = document.createElement('a');
-      link.href = wallpaper.preview_url;
-      link.download = `${wallpaper.title.toLowerCase().replace(/\s+/g, '-')}-4k-walro.jpg`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+        // Trigger browser file download using simulated 4K object url
+        const link = document.createElement('a');
+        link.href = wallpaper.preview_url;
+        link.download = `${wallpaper.title.toLowerCase().replace(/\s+/g, '-')}-4k-walro.jpg`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
 
-      setIsDownloading(false);
-      toast.success(`Download started: ${wallpaper.title} (4K Original)`);
-      loadData();
-    }, 800);
+        setDownloadStep('4K Original Streamed! 🚀');
+        setTimeout(() => {
+          setIsDownloading(false);
+          setDownloadStep('');
+          toast.success(`Download started: ${wallpaper.title} (4K Master)`);
+          loadData();
+        }, 500);
+      }, 500);
+    }, 400);
   };
 
   const handleShare = () => {
@@ -179,9 +193,59 @@ export default function WallpaperDetailPage() {
 
       {/* Main Studio Presentation Canvas */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-        {/* Left Column: Artwork Canvas Container */}
+        {/* Left Column: Artwork Canvas Container with Interactive Device Switcher */}
         <div className="lg:col-span-7 flex flex-col items-center">
-          <div className="relative w-full max-w-md aspect-[9/16] rounded-3xl overflow-hidden bg-[#0A0C10] border border-white/[0.12] shadow-2xl group">
+          {/* Interactive Device Selector Bar */}
+          <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-white/[0.04] border border-white/[0.08] mb-5">
+            <button
+              onClick={() => setPreviewDevice('phone')}
+              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
+                previewDevice === 'phone'
+                  ? 'bg-brand-500 text-white shadow-md'
+                  : 'text-white/60 hover:text-white'
+              }`}
+            >
+              <Smartphone className="w-3.5 h-3.5" />
+              <span>Phone (9:16)</span>
+            </button>
+            <button
+              onClick={() => setPreviewDevice('desktop')}
+              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
+                previewDevice === 'desktop'
+                  ? 'bg-brand-500 text-white shadow-md'
+                  : 'text-white/60 hover:text-white'
+              }`}
+            >
+              <Monitor className="w-3.5 h-3.5" />
+              <span>Desktop (16:10)</span>
+            </button>
+            <button
+              onClick={() => setPreviewDevice('tablet')}
+              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
+                previewDevice === 'tablet'
+                  ? 'bg-brand-500 text-white shadow-md'
+                  : 'text-white/60 hover:text-white'
+              }`}
+            >
+              <Tablet className="w-3.5 h-3.5" />
+              <span>Tablet (4:3)</span>
+            </button>
+          </div>
+
+          <div
+            className={`relative w-full transition-all duration-500 overflow-hidden bg-[#0A0C10] shadow-2xl group ${
+              previewDevice === 'phone'
+                ? 'max-w-xs aspect-[9/16] rounded-[36px] border-[6px] border-[#181B24] ring-1 ring-white/10'
+                : previewDevice === 'desktop'
+                ? 'max-w-2xl aspect-[16/10] rounded-2xl border-[6px] border-[#181B24] ring-1 ring-white/10'
+                : 'max-w-md aspect-[4/3] rounded-3xl border-[6px] border-[#181B24] ring-1 ring-white/10'
+            }`}
+          >
+            {/* Phone Notch Mockup */}
+            {previewDevice === 'phone' && (
+              <div className="absolute top-2.5 inset-x-0 mx-auto w-24 h-4 bg-black rounded-full z-20 pointer-events-none" />
+            )}
+
             {/* Main Preview Image */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -193,8 +257,8 @@ export default function WallpaperDetailPage() {
             {/* Protective Watermark if Premium & Unowned */}
             {showWatermark && (
               <div className="absolute inset-0 pointer-events-none flex flex-col justify-between p-6">
-                <div className="transform -rotate-12 opacity-20 text-center pt-24">
-                  <span className="text-2xl font-black text-white tracking-widest uppercase border-2 border-white px-4 py-2 rounded-xl">
+                <div className="transform -rotate-12 opacity-25 text-center pt-24">
+                  <span className="text-2xl font-black text-white tracking-widest uppercase border-2 border-white px-4 py-2 rounded-xl backdrop-blur-sm">
                     WALRO 4K PREVIEW
                   </span>
                 </div>
@@ -207,7 +271,7 @@ export default function WallpaperDetailPage() {
             )}
 
             {/* Floating Zoom & Favorite Action Pills */}
-            <div className="absolute top-4 right-4 flex flex-col gap-2">
+            <div className="absolute top-4 right-4 flex flex-col gap-2 z-20">
               <button
                 onClick={() => setIsFullscreenOpen(true)}
                 className="p-2.5 rounded-full bg-black/60 hover:bg-black/80 text-white backdrop-blur-md border border-white/20 shadow-lg transition-transform hover:scale-105"
@@ -219,7 +283,7 @@ export default function WallpaperDetailPage() {
                 onClick={handleFavoriteToggle}
                 className={`p-2.5 rounded-full backdrop-blur-md border transition-transform hover:scale-105 shadow-lg ${
                   isFavorited
-                    ? 'bg-rose-500 border-rose-400 text-white'
+                    ? 'bg-rose-500 border-rose-400 text-white animate-heart-pop'
                     : 'bg-black/60 hover:bg-black/80 border-white/20 text-white'
                 }`}
                 title={isFavorited ? 'Remove Favorite' : 'Add to Favorites'}
@@ -229,7 +293,7 @@ export default function WallpaperDetailPage() {
             </div>
           </div>
           <p className="text-[11px] text-white/40 mt-3 text-center">
-            Tap artwork or click expand for lossless inspection
+            Tap device buttons above to preview framing across Phone, Laptop, and Tablet screens
           </p>
         </div>
 
@@ -291,18 +355,37 @@ export default function WallpaperDetailPage() {
               <button
                 onClick={handleDownload}
                 disabled={isDownloading}
-                className="w-full py-3.5 px-6 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-black font-bold text-sm shadow-xl shadow-emerald-500/20 flex items-center justify-center gap-2 transition-all hover:scale-102 disabled:opacity-50"
+                className="w-full py-4 px-6 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-black font-bold text-sm shadow-xl shadow-emerald-500/20 flex items-center justify-center gap-2 transition-all hover:scale-102 disabled:opacity-50"
               >
-                <Download className="w-4 h-4" />
-                {isDownloading ? 'Preparing 4K Asset...' : 'Download Original 4K'}
+                {isDownloading ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin text-black" />
+                    <span>{downloadStep || 'Preparing 4K Vault Stream...'}</span>
+                  </>
+                ) : (
+                  <>
+                    <Download className="w-4 h-4" />
+                    <span>Download Original 4K Master</span>
+                  </>
+                )}
               </button>
             ) : (
               <button
-                onClick={() => setIsCheckoutOpen(true)}
-                className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-brand-500 to-accent-violet hover:from-brand-600 hover:to-accent-purple text-white font-bold text-sm shadow-xl shadow-brand-500/25 flex items-center justify-center gap-2 transition-all hover:scale-102"
+                onClick={() => {
+                  if (!currentUser) {
+                    if (typeof window !== 'undefined') {
+                      window.dispatchEvent(
+                        new CustomEvent('walro_open_auth', { detail: { mode: 'signin' } })
+                      );
+                    }
+                  } else {
+                    setIsCheckoutOpen(true);
+                  }
+                }}
+                className="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-brand-500 via-accent-violet to-accent-purple hover:opacity-95 text-white font-bold text-sm shadow-xl shadow-brand-500/25 flex items-center justify-center gap-2 transition-all hover:scale-102 btn-glow"
               >
                 <Lock className="w-4 h-4" />
-                Unlock 4K Original for {formatPaise(wallpaper.price_paise)}
+                <span>Unlock 4K Original for {formatPaise(wallpaper.price_paise)}</span>
               </button>
             )}
 
