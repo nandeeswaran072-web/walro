@@ -4,6 +4,7 @@ import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { ToastProvider } from '@/components/Toast';
 import { PersonaSwitcher } from '@/components/PersonaSwitcher';
+import { KeyboardShortcutsModal } from '@/components/KeyboardShortcutsModal';
 
 export const metadata: Metadata = {
   title: 'WALRO 2.0 — Discover, Collect & Purchase Curated 4K Wallpapers',
@@ -57,6 +58,7 @@ export default function RootLayout({
           <main className="flex-1 w-full">{children}</main>
           <Footer />
           <PersonaSwitcher />
+          <KeyboardShortcutsModal />
         </ToastProvider>
       </body>
     </html>

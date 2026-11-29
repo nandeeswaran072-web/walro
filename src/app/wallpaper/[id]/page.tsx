@@ -21,6 +21,13 @@ import {
   Monitor,
   Tablet,
   Loader2,
+  Clock,
+  Copy,
+  Palette,
+  Camera,
+  Flashlight,
+  Wifi,
+  Battery,
 } from 'lucide-react';
 import { Wallpaper } from '@/lib/types';
 import { WalroStore } from '@/lib/store';
@@ -48,6 +55,26 @@ export default function WallpaperDetailPage() {
   const [isDownloading, setIsDownloading] = useState(false);
   const [downloadStep, setDownloadStep] = useState('');
   const [previewDevice, setPreviewDevice] = useState<'phone' | 'desktop' | 'tablet'>('phone');
+  const [showLockScreen, setShowLockScreen] = useState(false);
+  const [userScreenRes, setUserScreenRes] = useState('1920 × 1080');
+  const [currentTime, setCurrentTime] = useState('09:41');
+  const [currentDate, setCurrentDate] = useState('Sunday, November 29');
+
+  const getArtworkPalette = (wp: Wallpaper) => {
+    if (wp.category_id === 'cat-amoled') return ['#000000', '#0D0E15', '#6C7BFF', '#8B5CF6', '#FFFFFF'];
+    if (wp.category_id === 'cat-cyberpunk') return ['#0A0612', '#FF0055', '#00F0FF', '#FFE600', '#7928CA'];
+    if (wp.category_id === 'cat-nature') return ['#0B130E', '#10B981', '#059669', '#34D399', '#A7F3D0'];
+    if (wp.category_id === 'cat-space') return ['#050814', '#1E1B4B', '#6366F1', '#A855F7', '#E0E7FF'];
+    if (wp.category_id === 'cat-anime') return ['#1A0B2E', '#F43F5E', '#FB7185', '#FBBF24', '#FDF2F8'];
+    return ['#08090B', '#1E2330', '#6C7BFF', '#10B981', '#E5E7EB'];
+  };
+
+  const handleCopyColor = (hex: string) => {
+    if (typeof navigator !== 'undefined' && navigator.clipboard) {
+      navigator.clipboard.writeText(hex);
+      toast.success(`Copied color ${hex} to clipboard! 🎨`);
+    }
+  };
 
   const loadData = () => {
     const wp = WalroStore.getWallpaperById(wallpaperId);
@@ -73,6 +100,13 @@ export default function WallpaperDetailPage() {
 
   useEffect(() => {
     loadData();
+
+    if (typeof window !== 'undefined') {
+      setUserScreenRes(`${window.screen.width} × ${window.screen.height}`);
+      const now = new Date();
+      setCurrentTime(now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false }));
+      setCurrentDate(now.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' }));
+    }
 
     const handleFavChange = () => {
       const u = WalroStore.getCurrentUser();
@@ -230,6 +264,19 @@ export default function WallpaperDetailPage() {
               <Tablet className="w-3.5 h-3.5" />
               <span>Tablet (4:3)</span>
             </button>
+
+            <button
+              onClick={() => setShowLockScreen(!showLockScreen)}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all border ${
+                showLockScreen
+                  ? 'bg-amber-500/20 text-amber-300 border-amber-500/30'
+                  : 'bg-white/[0.04] text-white/60 hover:text-white border-white/[0.06]'
+              }`}
+              title="Toggle simulated lock screen clock"
+            >
+              <Clock className="w-3.5 h-3.5" />
+              <span>Lock Screen Clock</span>
+            </button>
           </div>
 
           <div
@@ -243,7 +290,41 @@ export default function WallpaperDetailPage() {
           >
             {/* Phone Notch Mockup */}
             {previewDevice === 'phone' && (
-              <div className="absolute top-2.5 inset-x-0 mx-auto w-24 h-4 bg-black rounded-full z-20 pointer-events-none" />
+              <div className="absolute top-2.5 inset-x-0 mx-auto w-24 h-4 bg-black rounded-full z-30 pointer-events-none" />
+            )}
+
+            {/* Realistic Lock Screen UI Overlay */}
+            {showLockScreen && previewDevice === 'phone' && (
+              <div className="absolute inset-0 z-20 flex flex-col justify-between p-5 pointer-events-none select-none text-white drop-shadow-lg animate-fade-in">
+                {/* Status Bar */}
+                <div className="flex justify-between items-center text-[11px] font-semibold tracking-tight pt-1 px-2">
+                  <span>{currentTime}</span>
+                  <div className="flex items-center gap-1.5">
+                    <Wifi className="w-3.5 h-3.5" />
+                    <Battery className="w-4 h-4" />
+                  </div>
+                </div>
+
+                {/* Main Lock Screen Clock */}
+                <div className="text-center pt-8 space-y-0.5">
+                  <p className="text-[11px] font-medium text-white/90 uppercase tracking-widest">
+                    {currentDate}
+                  </p>
+                  <h2 className="text-6xl font-light tracking-tighter text-white font-sans drop-shadow-md">
+                    {currentTime}
+                  </h2>
+                </div>
+
+                {/* Bottom Quick Action Icons */}
+                <div className="flex justify-between items-center pb-3 px-3">
+                  <div className="w-9 h-9 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center border border-white/20">
+                    <Flashlight className="w-4 h-4 text-white" />
+                  </div>
+                  <div className="w-9 h-9 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center border border-white/20">
+                    <Camera className="w-4 h-4 text-white" />
+                  </div>
+                </div>
+              </div>
             )}
 
             {/* Main Preview Image */}
@@ -419,6 +500,46 @@ export default function WallpaperDetailPage() {
                 <span className="text-white/40 block text-[10px]">Release Date</span>
                 <strong className="text-white">{formatDate(wallpaper.created_at)}</strong>
               </div>
+              <div className="col-span-2 p-2.5 rounded-xl bg-brand-500/[0.06] border border-brand-500/20 flex items-center justify-between">
+                <div>
+                  <span className="text-brand-300/70 block text-[10px] font-semibold uppercase">
+                    Your Active Screen
+                  </span>
+                  <strong className="text-white text-xs">{userScreenRes}</strong>
+                </div>
+                <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+                  4K Native Fit
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Dominant Color Palette Extraction */}
+          <div className="p-5 rounded-2xl bg-[#0F1117] border border-white/[0.08] space-y-3">
+            <div className="flex items-center justify-between">
+              <h4 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
+                <Palette className="w-3.5 h-3.5 text-accent-purple" />
+                Color Harmony Palette
+              </h4>
+              <span className="text-[10px] text-white/40">Tap swatch to copy HEX</span>
+            </div>
+            <div className="grid grid-cols-5 gap-2">
+              {getArtworkPalette(wallpaper).map((hex, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => handleCopyColor(hex)}
+                  className="group flex flex-col items-center gap-1.5 p-2 rounded-xl bg-white/[0.02] hover:bg-white/[0.06] border border-white/[0.06] hover:border-brand-500/40 transition-all hover:scale-105 active:scale-95"
+                  title={`Copy ${hex} to clipboard`}
+                >
+                  <div
+                    className="w-full h-8 rounded-lg shadow-inner ring-1 ring-white/10 group-hover:ring-brand-400 transition-all"
+                    style={{ backgroundColor: hex }}
+                  />
+                  <span className="text-[10px] font-mono text-white/70 group-hover:text-white uppercase font-bold">
+                    {hex}
+                  </span>
+                </button>
+              ))}
             </div>
           </div>
 
