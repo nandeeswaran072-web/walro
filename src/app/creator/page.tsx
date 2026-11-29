@@ -105,7 +105,7 @@ export default function CreatorSpacePage() {
               className="px-6 py-3.5 rounded-2xl bg-white text-black font-bold text-sm hover:bg-white/90 shadow-2xl transition-all hover:scale-102 flex items-center gap-2"
             >
               <Lock className="w-4 h-4 text-brand-600" />
-              <span>Unlock Creator Space (₹30 Once)</span>
+              <span>Subscribe to Creator Pass (₹30 / Month)</span>
             </button>
           </div>
         </div>
@@ -238,6 +238,31 @@ export default function CreatorSpacePage() {
             {creator.total_downloads.toLocaleString()}
           </p>
           <span className="text-[10px] text-white/40 block">Community interactions</span>
+        </div>
+      </div>
+
+      {/* Monthly ₹30 Creator Pass Plan Banner */}
+      <div className="p-4 rounded-2xl bg-gradient-to-r from-blue-950/40 via-brand-950/30 to-purple-950/40 border border-blue-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-blue-500/20 border border-blue-500/30 flex items-center justify-center text-blue-400">
+            <CheckCircle2 className="w-5 h-5" />
+          </div>
+          <div>
+            <div className="flex items-center gap-2">
+              <h4 className="text-sm font-bold text-white">Monthly Creator Subscription Pass</h4>
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                Active (₹30/month)
+              </span>
+            </div>
+            <p className="text-xs text-white/50">
+              Your 85% royalty rate is active and secure. Billed ₹30 monthly safely via Razorpay.
+            </p>
+          </div>
+        </div>
+        <div className="flex items-center gap-2">
+          <span className="text-xs font-mono text-emerald-400 bg-emerald-500/10 px-3 py-1.5 rounded-xl border border-emerald-500/20 font-bold">
+            ₹30 / Month • Renews Safely
+          </span>
         </div>
       </div>
 

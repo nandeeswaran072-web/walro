@@ -5,6 +5,7 @@ import { Footer } from '@/components/Footer';
 import { ToastProvider } from '@/components/Toast';
 import { PersonaSwitcher } from '@/components/PersonaSwitcher';
 import { KeyboardShortcutsModal } from '@/components/KeyboardShortcutsModal';
+import { AntiScreenshotGuard } from '@/components/AntiScreenshotGuard';
 
 export const metadata: Metadata = {
   title: 'WALRO 2.0 — Discover, Collect & Purchase Curated 4K Wallpapers',
@@ -59,6 +60,7 @@ export default function RootLayout({
           <Footer />
           <PersonaSwitcher />
           <KeyboardShortcutsModal />
+          <AntiScreenshotGuard />
         </ToastProvider>
       </body>
     </html>

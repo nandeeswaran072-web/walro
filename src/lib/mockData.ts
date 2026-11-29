@@ -160,6 +160,10 @@ export const INITIAL_CREATORS: Creator[] = [
     total_downloads: 14250,
     total_sales: 840,
     created_at: '2026-01-15T10:00:00Z',
+    monthly_fee_paise: 3000,
+    subscription_status: 'active',
+    subscription_renews_at: '2026-12-29T10:00:00Z',
+    subscription_id: 'sub_walro_creator_1',
   },
   {
     id: 'creator-2',
@@ -173,6 +177,10 @@ export const INITIAL_CREATORS: Creator[] = [
     total_downloads: 9800,
     total_sales: 520,
     created_at: '2026-02-10T12:00:00Z',
+    monthly_fee_paise: 3000,
+    subscription_status: 'active',
+    subscription_renews_at: '2026-12-29T10:00:00Z',
+    subscription_id: 'sub_walro_creator_2',
   },
   {
     id: 'creator-3',
@@ -186,6 +194,10 @@ export const INITIAL_CREATORS: Creator[] = [
     total_downloads: 21600,
     total_sales: 1190,
     created_at: '2026-01-05T08:00:00Z',
+    monthly_fee_paise: 3000,
+    subscription_status: 'active',
+    subscription_renews_at: '2026-12-29T10:00:00Z',
+    subscription_id: 'sub_walro_creator_3',
   },
   {
     id: 'creator-4',
@@ -199,6 +211,10 @@ export const INITIAL_CREATORS: Creator[] = [
     total_downloads: 7300,
     total_sales: 340,
     created_at: '2026-03-01T14:00:00Z',
+    monthly_fee_paise: 3000,
+    subscription_status: 'active',
+    subscription_renews_at: '2026-12-29T10:00:00Z',
+    subscription_id: 'sub_walro_creator_4',
   },
 ];
 

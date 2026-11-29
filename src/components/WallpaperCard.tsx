@@ -80,14 +80,16 @@ export function WallpaperCard({ wallpaper, onQuickUnlock, priority = false }: Wa
           <div className="absolute inset-0 bg-gradient-to-tr from-white/[0.02] to-white/[0.06] animate-pulse" />
         )}
 
-        {/* Wallpaper Image with smooth zoom */}
+        {/* Wallpaper Image with smooth zoom and DRM anti-extraction */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={wallpaper.thumbnail_url || wallpaper.preview_url}
           alt={wallpaper.title}
           loading={priority ? 'eager' : 'lazy'}
           onLoad={() => setImageLoaded(true)}
-          className={`w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110 ${
+          onContextMenu={(e) => e.preventDefault()}
+          draggable={false}
+          className={`w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110 drm-protected-img select-none ${
             imageLoaded ? 'opacity-100' : 'opacity-0'
           }`}
         />

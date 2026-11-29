@@ -327,12 +327,14 @@ export default function WallpaperDetailPage() {
               </div>
             )}
 
-            {/* Main Preview Image */}
+            {/* Main Preview Image with DRM Anti-Extraction Protection */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={wallpaper.preview_url}
               alt={wallpaper.title}
-              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+              onContextMenu={(e) => e.preventDefault()}
+              draggable={false}
+              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.02] drm-protected-img select-none pointer-events-none"
             />
 
             {/* Protective Watermark if Premium & Unowned */}

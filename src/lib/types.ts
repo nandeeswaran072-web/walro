@@ -32,6 +32,10 @@ export interface Creator {
   total_sales: number;
   created_at: string;
   user_id?: string;
+  monthly_fee_paise?: number; // 3000 paise (₹30)
+  subscription_status?: 'active' | 'due' | 'unpaid';
+  subscription_renews_at?: string;
+  subscription_id?: string;
 }
 
 export interface CreatorApplication {
