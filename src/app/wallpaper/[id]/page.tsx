@@ -46,6 +46,7 @@ export default function WallpaperDetailPage() {
   const wallpaperId = params.id as string;
 
   const [wallpaper, setWallpaper] = useState<Wallpaper | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
   const [relatedWallpapers, setRelatedWallpapers] = useState<Wallpaper[]>([]);
   const [isFavorited, setIsFavorited] = useState(false);
   const [isOwned, setIsOwned] = useState(false);
@@ -79,9 +80,11 @@ export default function WallpaperDetailPage() {
   const loadData = () => {
     const wp = WalroStore.getWallpaperById(wallpaperId);
     if (!wp) {
+      setIsLoading(false);
       return;
     }
     setWallpaper(wp);
+    setIsLoading(false);
 
     const currentUser = WalroStore.getCurrentUser();
     setIsFavorited(WalroStore.getFavorites(currentUser?.id).includes(wp.id));
@@ -130,6 +133,14 @@ export default function WallpaperDetailPage() {
       window.removeEventListener('walro_purchases_changed', handlePurchaseChange);
     };
   }, [wallpaperId]);
+
+  if (isLoading) {
+    return (
+      <div className="min-h-[60vh] flex items-center justify-center">
+        <div className="w-8 h-8 rounded-full border-2 border-brand-500 border-t-transparent animate-spin" />
+      </div>
+    );
+  }
 
   if (!wallpaper) {
     return (

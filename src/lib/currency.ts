@@ -27,13 +27,13 @@ export const SUPPORTED_PRICES_PAISE = [
  * 2550 paise -> "₹25.50"
  */
 export function formatPaise(paise: number, options?: { showFree?: boolean; forceDecimals?: boolean }): string {
-  if (paise === 0 && (options?.showFree ?? true)) {
+  if (paise === 0 && options?.showFree) {
     return 'Free';
   }
   
   const rupees = paise / 100;
   
-  if (options?.forceDecimals || paise % 100 !== 0) {
+  if (options?.forceDecimals || (paise !== 0 && paise % 100 !== 0)) {
     return `₹${rupees.toFixed(2)}`;
   }
   
