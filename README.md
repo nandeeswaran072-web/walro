@@ -23,12 +23,13 @@ WALRO is a contemporary digital wallpaper discovery and creator-commerce web pla
 
 ## 🛡️ Business Model & Financial Guardrails
 
-- **Individual Artwork Sales**: No mandatory recurring subscriptions.
+- **Individual Artwork Sales**: Clean customer checkout with direct 4K master downloads.
 - **85% Creator / 15% Platform Split**: Net proceeds are distributed automatically to creator wallets upon verified purchase.
-- **Strict Integer Paise Ledger**: All balances and transactions are calculated in integer paise ($1\text{ INR} = 100\text{ paise}$) to avoid floating-point rounding errors.
-- **One-Time ₹30 Creator Fee**: Charged strictly once per artist applicant to prevent spam and verify authenticity.
-- **₹200 Minimum Payout Threshold**: Enforced via atomic database locks (`FOR UPDATE`) and balance validation.
-- **Private 4K Asset Vault**: Premium original 4K assets are protected against unauthorized direct downloads.
+- **Strict Integer Paise Ledger**: All balances and transactions are calculated in integer paise ($₹1 = 100\text{ paise}$) to avoid floating-point rounding errors.
+- **Recurring ₹30/Month Creator Subscription Pass**: Billed ₹30 monthly (3,000 paise) safely via Razorpay with 30-day renewal cycle to maintain verified creator publishing privileges.
+- **₹200 Minimum Payout Threshold**: Enforced via atomic database locks and balance validation for UPI and bank disbursements.
+- **Anti-Screenshot DRM & Content Protection**: Multi-layer protection including PrintScreen capture, OS Snipping Tool defocus trap, clipboard sanitization, and indelible diagonal watermarking.
+- **Private 4K Asset Vault**: Premium original 4K assets are encrypted and delivered exclusively via verified entitlement tokens.
 
 ---
 
