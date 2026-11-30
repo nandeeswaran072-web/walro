@@ -288,24 +288,6 @@ export default function WallpaperDetailPage() {
               <Clock className="w-3.5 h-3.5" />
               <span>Lock Screen Clock</span>
             </button>
-
-            {/* DRM Anti-Screenshot Shield Trigger */}
-            <button
-              onClick={() => {
-                if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
-                  navigator.clipboard.writeText(
-                    '🔒 WALRO 2.0 DRM: Screen capture is prohibited. Purchase to download 4K original.'
-                  ).catch(() => {});
-                }
-                const evt = new KeyboardEvent('keyup', { key: 'PrintScreen', code: 'PrintScreen', bubbles: true });
-                window.dispatchEvent(evt);
-              }}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all border bg-emerald-500/10 text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/20"
-              title="Test DRM Screenshot Protection"
-            >
-              <ShieldAlert className="w-3.5 h-3.5" />
-              <span>DRM Anti-Capture Active</span>
-            </button>
           </div>
 
           <div
@@ -481,16 +463,6 @@ export default function WallpaperDetailPage() {
               </div>
               <span className="text-xs text-white/40">Personal Display License</span>
             </div>
-
-            {wallpaper.is_premium && !isOwned && (
-              <div className="p-3 rounded-xl bg-brand-500/10 border border-brand-500/20 text-xs text-brand-200 flex items-center justify-between">
-                <span className="flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                  85% Direct Artist Royalty:
-                </span>
-                <strong className="text-emerald-400">{formatPaise(creatorSharePaise)}</strong>
-              </div>
-            )}
 
             {/* Action Buttons */}
             {isFree || isOwned ? (

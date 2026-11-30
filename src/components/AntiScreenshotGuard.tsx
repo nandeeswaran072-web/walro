@@ -1,21 +1,18 @@
 'use client';
 
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { ShieldCheck, ShieldAlert, EyeOff, Lock, CheckCircle2, AlertTriangle, Sparkles, X } from 'lucide-react';
+import { ShieldAlert, EyeOff } from 'lucide-react';
 import { useToast } from './Toast';
 
 export function AntiScreenshotGuard() {
   const toast = useToast();
   const [isBlackoutActive, setIsBlackoutActive] = useState(false);
   const [blockReason, setBlockReason] = useState<string>('');
-  const [isDiagnosticOpen, setIsDiagnosticOpen] = useState(false);
-  const [captureCount, setCaptureCount] = useState(0);
   const blurTimeRef = useRef<number>(0);
 
   const triggerCaptureBlackout = useCallback((reason: string) => {
     setIsBlackoutActive(true);
     setBlockReason(reason);
-    setCaptureCount((prev) => prev + 1);
 
     // 1. Wipe clipboard buffer so screenshot/snip tool cannot paste image
     if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
@@ -198,92 +195,6 @@ export function AntiScreenshotGuard() {
 
   return (
     <>
-      {/* Discreet Bottom-Left DRM Protection Badge with Test Trigger */}
-      <div className="fixed bottom-4 left-4 z-40 hidden sm:block">
-        <button
-          onClick={() => setIsDiagnosticOpen(true)}
-          className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0F1117]/95 hover:bg-[#181B24] border border-emerald-500/40 text-white text-[11px] font-semibold backdrop-blur-md shadow-2xl transition-all hover:scale-105 group"
-          title="Click to view Anti-Screenshot DRM Status"
-        >
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-          </span>
-          <span className="text-emerald-300 font-mono font-bold">DRM ACTIVE</span>
-          <span className="text-white/40 group-hover:text-white/70">Anti-Screenshot</span>
-        </button>
-      </div>
-
-      {/* DRM Diagnostics & Testing Modal */}
-      {isDiagnosticOpen && (
-        <div className="fixed inset-0 z-[999990] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="max-w-md w-full rounded-3xl bg-[#0F1117] border border-white/10 p-6 shadow-2xl space-y-5 animate-fade-in">
-            <div className="flex items-center justify-between pb-3 border-b border-white/10">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
-                  <ShieldCheck className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="text-base font-bold text-white">WALRO DRM Protection</h3>
-                  <p className="text-xs text-white/50">Anti-Screenshot & Capture Guard</p>
-                </div>
-              </div>
-              <button
-                onClick={() => setIsDiagnosticOpen(false)}
-                className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-white/60 hover:text-white"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="space-y-3 text-xs text-white/70 leading-relaxed">
-              <div className="p-3 rounded-xl bg-white/[0.03] border border-white/5 space-y-1.5">
-                <div className="flex items-center justify-between">
-                  <span className="font-bold text-white">Active Defense Layers:</span>
-                  <span className="text-[10px] uppercase font-bold text-emerald-400">6 / 6 ACTIVE</span>
-                </div>
-                <ul className="space-y-1 text-[11px] text-white/60 list-disc list-inside">
-                  <li>PrintScreen Key Capture (KeyDown & KeyUp)</li>
-                  <li>OS Snipping Tool Refocus Trap & Auto-Sanitize</li>
-                  <li>Instant GPU Blur on Window Defocus & Mouse Leave</li>
-                  <li>Automatic Clipboard Image Wipe on Snip</li>
-                  <li>Indelible Repeating Diagonal Watermark Grid</li>
-                  <li>Right-Click & Image Drag Lockout</li>
-                </ul>
-              </div>
-
-              {captureCount > 0 && (
-                <div className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-300 text-[11px] flex items-center gap-2">
-                  <AlertTriangle className="w-4 h-4 shrink-0" />
-                  <span>{captureCount} screen capture attempts intercepted during this session.</span>
-                </div>
-              )}
-            </div>
-
-            <div className="pt-2 flex flex-col sm:flex-row gap-2.5">
-              <button
-                onClick={() => {
-                  setIsDiagnosticOpen(false);
-                  setTimeout(() => {
-                    triggerCaptureBlackout('Manual DRM Test Simulation');
-                  }, 200);
-                }}
-                className="flex-1 py-2.5 px-4 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-xs shadow-lg shadow-brand-500/20 transition-all flex items-center justify-center gap-2"
-              >
-                <ShieldAlert className="w-4 h-4" />
-                Test Anti-Screenshot Block
-              </button>
-              <button
-                onClick={() => setIsDiagnosticOpen(false)}
-                className="py-2.5 px-4 rounded-xl bg-white/5 hover:bg-white/10 text-white/80 font-semibold text-xs"
-              >
-                Close
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
       {/* Full-Screen Blackout Shroud upon Capture Detection */}
       {isBlackoutActive && (
         <div className="fixed inset-0 z-[999999] bg-black flex flex-col items-center justify-center p-6 select-none animate-fade-in text-center">

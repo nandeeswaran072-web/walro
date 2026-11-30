@@ -35,7 +35,6 @@ export function CheckoutModal({ wallpaper, isOpen, onClose, onSuccess }: Checkou
   const [upiVpa, setUpiVpa] = useState('collector@okhdfcbank');
   const [isProcessing, setIsProcessing] = useState(false);
   const [step, setStep] = useState<'review' | 'processing' | 'complete'>('review');
-  const [showRevenueExplainer, setShowRevenueExplainer] = useState(false);
 
   useEffect(() => {
     if (isOpen) {
@@ -203,52 +202,6 @@ export function CheckoutModal({ wallpaper, isOpen, onClose, onSuccess }: Checkou
                 </span>
                 <span className="text-[10px] text-white/40 block">One-Time Fee</span>
               </div>
-            </div>
-
-            {/* 85/15 Revenue Split Architecture Box */}
-            <div className="p-4 rounded-2xl bg-[#141824] border border-brand-500/30 space-y-3">
-              <div className="flex items-center justify-between pb-2 border-b border-white/[0.08]">
-                <span className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
-                  <Zap className="w-3.5 h-3.5 text-amber-400" />
-                  How Your Payment Is Shared
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setShowRevenueExplainer(!showRevenueExplainer)}
-                  className="text-[10px] text-brand-300 hover:text-white transition-colors underline flex items-center gap-1"
-                >
-                  <Info className="w-3 h-3" />
-                  <span>{showRevenueExplainer ? 'Hide Architecture' : 'View Split Rules'}</span>
-                </button>
-              </div>
-
-              {/* Visual Split Ratio Bar */}
-              <div className="space-y-1.5">
-                <div className="flex justify-between text-xs font-semibold">
-                  <span className="text-emerald-400 flex items-center gap-1">
-                    🎨 Artist Cut (85%): {formatPaise(creatorSharePaise)} ({creatorSharePaise.toLocaleString('en-IN')} paise)
-                  </span>
-                  <span className="text-brand-300 flex items-center gap-1">
-                    WALRO (15%): {formatPaise(platformSharePaise)} ({platformSharePaise.toLocaleString('en-IN')} paise)
-                  </span>
-                </div>
-                <div className="w-full h-2 rounded-full bg-white/10 flex overflow-hidden">
-                  <div className="bg-emerald-500 h-full w-[85%]" title="85% Creator Share" />
-                  <div className="bg-brand-500 h-full w-[15%]" title="15% Platform Share" />
-                </div>
-              </div>
-
-              {/* Explainer Details */}
-              {showRevenueExplainer && (
-                <div className="p-3 rounded-xl bg-black/40 border border-white/10 text-[11px] text-white/70 space-y-2 animate-fade-in">
-                  <p>
-                    <strong>1. Direct Artist Payouts:</strong> 85% ({formatPaise(creatorSharePaise)}) is immediately escrowed and credited in integer paise to the artist&apos;s verified wallet ledger for automated UPI disbursement via RazorpayX.
-                  </p>
-                  <p>
-                    <strong>2. Platform Infrastructure (15%):</strong> Covers AWS S3 private 4K vault encrypted bandwidth, edge hosting, and payment interchange fees. Zero recurring subscriptions.
-                  </p>
-                </div>
-              )}
             </div>
 
             {/* Payment Method Selector */}
