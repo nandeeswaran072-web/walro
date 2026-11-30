@@ -226,10 +226,10 @@ export function CheckoutModal({ wallpaper, isOpen, onClose, onSuccess }: Checkou
               <div className="space-y-1.5">
                 <div className="flex justify-between text-xs font-semibold">
                   <span className="text-emerald-400 flex items-center gap-1">
-                    🎨 Artist Cut (85%): {formatPaise(creatorSharePaise)}
+                    🎨 Artist Cut (85%): {formatPaise(creatorSharePaise)} ({creatorSharePaise.toLocaleString('en-IN')} paise)
                   </span>
                   <span className="text-brand-300 flex items-center gap-1">
-                    WALRO (15%): {formatPaise(platformSharePaise)}
+                    WALRO (15%): {formatPaise(platformSharePaise)} ({platformSharePaise.toLocaleString('en-IN')} paise)
                   </span>
                 </div>
                 <div className="w-full h-2 rounded-full bg-white/10 flex overflow-hidden">
