@@ -141,6 +141,18 @@
     user-select: none;
     -webkit-user-drag: none;
     pointer-events: none;
+    transition: filter 0.15s ease, opacity 0.15s ease;
+  }
+
+  /* Instant GPU-accelerated blackout on window blur (Snipping tool / screen grabber) */
+  body.drm-blurred .drm-protected-img {
+    filter: blur(40px) brightness(0.05) contrast(1.5) !important;
+    opacity: 0.05 !important;
+  }
+
+  body.drm-blurred .drm-watermark-overlay {
+    opacity: 1 !important;
+    filter: none !important;
   }
 }
 

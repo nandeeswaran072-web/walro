@@ -348,17 +348,47 @@ export default function WallpaperDetailPage() {
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.02] drm-protected-img select-none pointer-events-none"
             />
 
-            {/* Protective Watermark if Premium & Unowned */}
+            {/* Protective Watermark & DRM Overlay if Premium & Unowned */}
             {showWatermark && (
-              <div className="absolute inset-0 pointer-events-none flex flex-col justify-between p-6">
-                <div className="transform -rotate-12 opacity-25 text-center pt-24">
-                  <span className="text-2xl font-black text-white tracking-widest uppercase border-2 border-white px-4 py-2 rounded-xl backdrop-blur-sm">
-                    WALRO 4K PREVIEW
+              <div className="absolute inset-0 pointer-events-none flex flex-col justify-between p-6 overflow-hidden select-none drm-watermark-overlay">
+                {/* Full-canvas repeating diagonal watermark pattern to invalidate external captures */}
+                <div 
+                  className="absolute inset-0 opacity-[0.16] pointer-events-none rotate-[-25deg] scale-150 flex flex-col justify-center items-center gap-12 font-black tracking-widest text-white text-base sm:text-lg uppercase select-none"
+                  style={{
+                    backgroundImage: `repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(255,255,255,0.06) 35px, rgba(255,255,255,0.06) 70px)`,
+                  }}
+                >
+                  <div className="flex gap-12 whitespace-nowrap">
+                    <span>WALRO 4K PROTECTED</span>
+                    <span>•</span>
+                    <span>PREVIEW ONLY</span>
+                    <span>•</span>
+                    <span>WALRO 4K PROTECTED</span>
+                  </div>
+                  <div className="flex gap-12 whitespace-nowrap">
+                    <span>UNLOCK ORIGINAL 4K</span>
+                    <span>•</span>
+                    <span>CREATOR ROYALTIES PROTECTED</span>
+                    <span>•</span>
+                    <span>WALRO</span>
+                  </div>
+                  <div className="flex gap-12 whitespace-nowrap">
+                    <span>WALRO 4K PROTECTED</span>
+                    <span>•</span>
+                    <span>PREVIEW ONLY</span>
+                    <span>•</span>
+                    <span>WALRO 4K PROTECTED</span>
+                  </div>
+                </div>
+
+                <div className="relative transform -rotate-6 opacity-40 text-center pt-20">
+                  <span className="text-xl sm:text-2xl font-black text-white tracking-widest uppercase border-2 border-white/60 px-5 py-2 rounded-2xl backdrop-blur-md shadow-2xl">
+                    🔒 WALRO 4K PREVIEW
                   </span>
                 </div>
-                <div className="p-3 rounded-xl bg-black/75 backdrop-blur-md border border-white/10 text-center">
+                <div className="relative p-3 rounded-xl bg-black/85 backdrop-blur-md border border-white/10 text-center shadow-2xl">
                   <p className="text-[11px] font-semibold text-white/90">
-                    🔒 High-Resolution Original 4K File Unlocks Upon Purchase
+                    🔒 Lossless 4K Master Encrypted • Watermark Removed Immediately Upon Purchase
                   </p>
                 </div>
               </div>
